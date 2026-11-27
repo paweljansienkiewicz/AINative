@@ -9,7 +9,6 @@ export const processCopy = {
   example: 'Przykład: budujemy tę stronę',
   loop: 'Możesz wracać do wcześniejszych kroków — to nie sześć osobnych kolejek.',
   note: 'Uproszczony model roboczy autora na podstawie AI Native SDLC WoW. Nie każdy krok wymaga osobnej akceptacji: sposób kontroli zależy od ryzyka i zasad zespołu.',
-  deeper: 'Rozwiń przykład: rozmowa, role i szkic intencji',
   previous: 'Poprzedni etap', next: 'Następny etap', stage: 'Etap', of: 'z',
 };
 
@@ -28,7 +27,7 @@ export const processResources = {
 
 export const processBlocks = {
   plan: [
-    { id: 'context', title: 'Zbierz kontekst', description: 'Zacznij od informacji o problemie, nie od polecenia napisania kodu.', who: 'PO i interesariusze ze wsparciem AI.', ai: 'Porządkuje dostarczone rozmowy, uwagi i materiały. Wskazuje braki oraz sprzeczności.', human: 'Wybiera wiarygodne źródła i wyjaśnia sytuację odbiorców. Dba o poufność danych.', output: 'Zebrane źródła i pytania do wyjaśnienia.', readiness: 'Wiemy, skąd pochodzą informacje i czego jeszcze nie wiemy.', example: 'Autor przekazuje uwagi do przewodnika i swój model procesu. Nie traktujemy ich jako wyników badań czytelników.' },
+    { id: 'context', title: 'Zbierz kontekst', description: 'Zacznij od informacji o problemie, nie od polecenia napisania kodu.', who: 'Inicjator potrzeby — np. PO lub interesariusz — ze wsparciem AI.', ai: 'Porządkuje dostarczone rozmowy, uwagi i materiały. Wskazuje braki oraz sprzeczności.', human: 'Wybiera wiarygodne źródła i wyjaśnia sytuację odbiorców. Dba o poufność danych.', output: 'Zebrane źródła i pytania do wyjaśnienia.', readiness: 'Wiemy, skąd pochodzą informacje i czego jeszcze nie wiemy.', example: 'Autor przekazuje uwagi do przewodnika i swój model procesu. Nie traktujemy ich jako wyników badań czytelników.' },
     { id: 'need', title: 'Doprecyzuj potrzebę', description: 'Ustal, dla kogo robimy zmianę i jaki problem ma rozwiązać.', who: 'PO i interesariusze w rozmowie z AI.', ai: 'Pyta o odbiorców, oczekiwany efekt, ograniczenia i miarę sukcesu.', human: 'Nadaje priorytety i rozstrzyga niejasności. AI nie wymyśla za niego celu biznesowego.', output: 'Wspólne rozumienie problemu i oczekiwanego rezultatu.', readiness: 'Potrafimy wyjaśnić potrzebę bez wskazywania z góry konkretnej funkcji.', example: 'Nie „dodajmy diagram”, ale „pomóżmy początkującemu czytelnikowi zrozumieć, jak płynie praca z AI”.' },
     { id: 'intent', title: 'Zapisz intencję', description: 'Zachowaj ustalenia w krótkim dokumencie, który daje kontekst dalszej pracy.', who: 'PO, wspierany przez AI; interesariusze konsultują treść.', ai: 'Przygotowuje szkic intent.md. Niewiadome zapisuje jako pytania, a nie fakty.', human: 'Potwierdza sens, granice i oczekiwany rezultat.', output: 'intent.md: problem, odbiorcy, efekt, ograniczenia i źródła.', readiness: 'Intencja jest uzgodniona, a pytania blokujące projektowanie zostały rozstrzygnięte.', example: 'Celem jest zrozumiały przewodnik z klikalnymi klockami. Czat z modelem i konta użytkowników pozostają poza zakresem.' },
   ],

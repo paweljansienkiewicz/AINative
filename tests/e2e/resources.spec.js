@@ -28,6 +28,7 @@ for (const width of [375, 1440]) {
       await page.getByRole('button', { name: /^Wróć:/ }).click();
       await expect(page.locator('[data-action="stage"][role="tab"]').nth(stage)).toHaveAttribute('aria-selected', 'true');
       await expect(page.locator('[data-action="process-block"]').nth(block)).toHaveAttribute('aria-selected', 'true');
+      if (stage === 0) await expect(page.locator('.plan-story')).toHaveAttribute('data-plan-step', 'intent');
       await expect(link).toBeFocused();
       expect(Math.abs(await page.evaluate(() => scrollY) - before)).toBeLessThan(2);
     }
@@ -42,6 +43,17 @@ test('backlog opens at the increment step and returns to it', async ({ page }) =
   await expect(page.locator('.scenario-detail')).toBeVisible();
   await page.getByRole('button', { name: /^Wróć: Design/ }).click();
   await expect(page.locator('#process-block-detail h4')).toHaveText('Podziel na przyrosty');
+});
+
+test('the intent example links to backlog and restores the same example', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#/ai-native');
+  await page.locator('[data-action="process-block"]').nth(2).click();
+  await page.getByRole('button', { name: 'Zobacz relację intencji i backlogu' }).click();
+  await expect(page.locator('.scenario-detail')).toBeVisible();
+  await page.getByRole('button', { name: /^Wróć: Plan/ }).click();
+  await expect(page.locator('.plan-story')).toHaveAttribute('data-plan-step', 'intent');
+  await expect(page.getByRole('button', { name: 'Zobacz relację intencji i backlogu' })).toBeFocused();
 });
 
 test('bottom library remains usable and returns to the initiating module', async ({ page }) => {

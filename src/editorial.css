@@ -147,7 +147,24 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .modal code, #intent-preview { background: var(--stone); border-color: var(--line); color: var(--ink); }
 #intent-form input, #intent-form textarea { background: var(--white); border-color: var(--line); }
 #intent-form input::placeholder, #intent-form textarea::placeholder { color: var(--muted); }
-/* Keep the extended example in the same visual language, without hiding its content. */
+/* Each selected Plan step has its own always-visible worked example. */
+.plan-role-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 30px; margin: 24px 0; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.plan-role-summary > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; }
+.plan-role-summary dt { font-size: 14px; font-weight: 600; line-height: 1.5; }
+.plan-role-summary dd { margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.plan-step-example > p, .plan-conversation p { max-width: 80ch; }
+.plan-story .plan-practical-note, .plan-story .plan-attribution { font-size: 14px; line-height: 1.65; }
+.plan-step-result { padding-top: 20px; border-top: 1px solid var(--line); margin-top: 24px; }
+.plan-step-result > strong { display: block; font-size: 14px; margin-bottom: 8px; }
+.plan-team-details { margin-top: 24px; border-top: 1px solid var(--line); }
+.plan-team-details > summary { cursor: pointer; padding: 16px 0; font-size: 14px; }
+.plan-attribution { padding-top: 20px; border-top: 1px solid var(--line); }
+.plan-handoff { padding-left: 24px; margin: 24px 0; }
+.plan-handoff li { padding-left: 8px; margin-bottom: 18px; line-height: 1.65; }
+.plan-handoff li::marker { font: 12px var(--mono); color: var(--muted); }
+.plan-handoff strong { font-size: 14px; }
+.plan-handoff p { margin: 5px 0 0; }
+/* Keep the extended example in the same visual language. */
 .plan-story h4, .case-study-intro > strong, .team-person-question, .team-role-heading h5 { font-family: Arial, Helvetica, sans-serif; font-weight: 500; letter-spacing: -.7px; }
 .plan-story h4 { font-size: 30px; }
 .plan-story p { color: var(--muted); font-size: 16px; line-height: 1.65; }
@@ -251,7 +268,8 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   .site-footer { padding: 24px 20px; }
 }
 @media (max-width: 700px) {
-  .plan-contrast { grid-template-columns: 1fr; }
+  .plan-contrast, .plan-role-summary { grid-template-columns: 1fr; }
+  .plan-role-summary > div { padding-bottom: 14px; }
   .team-people { column-gap: 16px; row-gap: 10px; }
 }
 @media print {

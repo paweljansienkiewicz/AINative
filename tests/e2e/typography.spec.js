@@ -41,17 +41,22 @@ for (const width of [375, 768, 900, 1440]) {
         if (width > 600) {
           await expectAlignedPairs(page.locator('.process-block-facts > div'), ['dt', 'dd'], 2);
         }
+        if (stage === 0 && width > 700) {
+          await expectAlignedPairs(page.locator('.plan-role-summary > div'), ['dt', 'dd'], 2);
+        }
         const fontSize = await page.locator('.process-block-facts dd').first().evaluate(el => parseFloat(getComputedStyle(el).fontSize));
         expect(fontSize).toBeGreaterThanOrEqual(16);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       }
     }
     await page.locator('[data-action="stage"][role="tab"]').first().click();
+    await page.locator('[data-action="process-block"]').nth(1).click();
     if (width > 700) {
       for (const contrast of await page.locator('.plan-contrast').all()) {
         await expectAlignedPairs(contrast.locator(':scope > div'), ['span', 'p'], 2);
       }
     }
+    await page.locator('.plan-team-details > summary').click();
     await expectAlignedPairs(page.locator('.team-person'), ['strong', '.team-person-label', '.team-person-question'], width > 700 ? 4 : 2);
     await page.locator('.process-workspace').screenshot({ path: `test-results/typography-${width}.png` });
   });

@@ -17,7 +17,8 @@ for (const width of [375, 768, 1440]) {
     await expect(page.getByRole('button', { name: 'Odkryj proces' })).toHaveCount(0);
     await expect(page.locator('.process-deeper')).toBeVisible();
     await expect(page.locator('.process-deeper > summary')).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Markdown to zwykły tekst. Nie kod.' })).toBeVisible();
+    await expect(page.locator('#plan-example-title')).toHaveText('Zaczynamy od uwagi, nie od listy funkcji.');
+    await expect(page.locator('#markdown-title')).toHaveCount(0);
     await expect(page.locator('.guide-colophon')).toContainText('Na podstawie');
     await expect(page.locator('.site-footer')).not.toContainText('Lepsza praca zaczyna się');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

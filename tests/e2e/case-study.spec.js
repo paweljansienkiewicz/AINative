@@ -6,6 +6,7 @@ import { selectModule } from './navigation.js';
 test('the whole guide uses the website case study and downloads the shared intent', async ({ page }) => {
   await page.goto('/#/ai-native');
   await expect(page.locator('.case-study-intro')).toContainText('Strona, którą właśnie czytasz');
+  await page.locator('[data-action="process-block"]').nth(2).click();
   await expect(page.locator('.plan-paper pre').last()).toHaveText(websiteIntent);
   const pendingDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Pobierz intent.md tej strony' }).click();
@@ -31,6 +32,7 @@ test('portraits are local, animate on selection, preserve focus and respect redu
     if (!request.url().startsWith('http://127.0.0.1:4173') && !request.url().startsWith('data:')) external.push(request.url());
   });
   await page.goto('/#/ai-native');
+  await page.locator('.plan-team-details > summary').click();
   const sm = page.locator('[data-action="plan-role"][data-value="sm"]');
   await sm.scrollIntoViewIfNeeded();
   await expect(page.locator('.team-portrait img')).toHaveCount(4);
