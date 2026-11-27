@@ -23,6 +23,21 @@ test('Plan explains the workflow and all four team perspectives', async ({ page 
   expect(result.violations).toEqual([]);
 });
 
+test('Markdown follows the conversation and introduces the intent document', async ({ page }) => {
+  await page.goto('/#/ai-native');
+  await expect(page.locator('.plan-writing-transition')).toContainText('Wynik tej rozmowy nie powinien zostać tylko w historii czatu');
+  const correctOrder = await page.locator('.plan-story').evaluate(story => {
+    const conversation = story.querySelector('.plan-conversation');
+    const transition = story.querySelector('.plan-writing-transition');
+    const markdown = story.querySelector('.plan-markdown');
+    const document = [...story.querySelectorAll('h4')].find(h => h.textContent === 'Tak mógłby wyglądać intent.md tej strony.');
+    const before = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return before(conversation, transition) && before(transition, markdown) && before(markdown, document);
+  });
+  expect(correctOrder).toBe(true);
+  await expect(page.locator('.plan-markdown')).toHaveCount(1);
+});
+
 for (const width of [375, 768, 1440]) {
   test(`Plan fits viewport ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

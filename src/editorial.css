@@ -152,6 +152,7 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .plan-story h4, .case-study-intro > strong, .team-person-question, .team-role-heading h5 { font-family: Arial, Helvetica, sans-serif; font-weight: 500; letter-spacing: -.7px; }
 .plan-story h4 { font-size: 30px; }
 .plan-story p { color: var(--muted); font-size: 16px; line-height: 1.65; }
+.plan-story .plan-writing-transition { max-width: 80ch; margin: 24px 0; }
 .plan-story strong { color: var(--ink); }
 .plan-section, .process-agreements > div { border-color: var(--line); }
 .case-study-intro { background: transparent; border: 0; padding: 0; margin: 0 0 30px; max-width: 800px; }
