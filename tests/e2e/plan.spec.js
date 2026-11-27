@@ -43,6 +43,8 @@ for (const width of [375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/#/ai-native');
     await expect(page.locator('.plan-story')).toBeVisible();
+    const introWidth = await page.locator('.team-section-intro').evaluate(el => ({ intro: el.getBoundingClientRect().width, section: el.closest('.plan-team').getBoundingClientRect().width }));
+    expect(Math.abs(introWidth.intro - introWidth.section)).toBeLessThan(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.locator('.plan-team').screenshot({ path: `test-results/plan-team-${width}.png` });
   });
