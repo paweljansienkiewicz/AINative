@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.playwright/
+test-results/
+*.local
+.env
+.env.*
+!.env.example
+.vscode/
+
+# Source PDF stays local until publication is confirmed.
+/AI Native SDLC WoW.pdf

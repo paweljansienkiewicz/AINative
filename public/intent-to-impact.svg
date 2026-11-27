@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="450" viewBox="0 0 580 450" fill="none">
+  <path d="M276 43c78-17 180 13 208 85 35 91 10 189-71 223-88 36-219 8-244-67-25-74 13-218 107-241Z" fill="#e4e1ed"/>
+  <path d="M59 280c0-34 23-56 57-56h58v114h-57c-35 0-58-21-58-58Z" fill="#e6bba8"/>
+  <g stroke="#37342c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 167c-5-30 15-50 42-49 32 1 47 17 46 43-1 25-21 40-45 40-27 0-43-16-43-34Z" fill="#faf9f5"/>
+    <path d="M107 152c0-6 4-10 10-10 7 0 12 5 12 11 0 9-11 10-11 19m0 11v1"/>
+    <path d="M170 160c25-12 38-16 64-10m-10-8 11 9-12 6"/>
+    <path d="M97 203c-11 22-12 48 10 62m-11-4 12 6 1-12"/>
+  </g>
+  <g transform="rotate(-7 313 205)">
+    <path d="M242 96 385 99l3 218-148 4 2-225Z" fill="#d9d5e2"/>
+    <path d="m229 83 148 3 2 222-153 2 3-227Z" fill="#faf9f5" stroke="#37342c" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M248 121h48m-48 10h68" stroke="#b8b3a8" stroke-width="2" stroke-linecap="round"/>
+    <text x="247" y="170" fill="#37342c" font-family="Georgia, serif" font-size="27">intent.md</text>
+    <path d="M247 192h104m-104 15h86m-86 15h98m-98 15h62" stroke="#b8b3a8" stroke-width="2" stroke-linecap="round"/>
+    <path d="m248 269 7 7 13-16" stroke="#a44530" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M281 269h67m-67 9h49" stroke="#b8b3a8" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g stroke="#37342c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M386 177c44-4 54 20 58 47m-8-8 9 10 6-12"/>
+    <path d="m412 248 65-4 6 65-67 3-4-64Z" fill="#faf9f5"/>
+    <path d="m432 278 11 10 19-26" stroke="#a44530" stroke-width="3"/>
+    <path d="M414 320c-49 62-164 81-230 45m12-4-15 2 7 13" stroke-dasharray="4 7"/>
+    <path d="M128 281c3-9 11-14 20-11 10 3 14 12 10 20-4 9-11 13-21 9-9-3-12-10-9-18Z" fill="#faf9f5"/>
+    <path d="M118 329c-1-17 8-28 22-28 15 0 23 10 26 25"/>
+  </g>
+  <g fill="#666258" font-family="Arial, sans-serif" font-size="13">
+    <text x="92" y="104">potrzeba</text>
+    <text x="96" y="355">człowiek</text>
+    <text x="420" y="336">efekt</text>
+  </g>
+  <g stroke="#a44530" stroke-width="2" stroke-linecap="round">
+    <path d="m431 69 4 12m11-22-1 13m14-4-9 8"/>
+  </g>
+</svg>
