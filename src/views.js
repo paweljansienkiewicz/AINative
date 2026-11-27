@@ -39,7 +39,7 @@ export function processView({ stages, state, icon, roleName, moduleHeading, comp
   const selected = state.processBlock ?? 0;
   const block = blocks[selected];
   const resources = processResources[block.id] || [];
-  return `${moduleHeading('', copy.title, copy.intro)}
+  return `${moduleHeading('', copy.title, copy.intro, copy.guidance)}
     <div class="process-map">
       <div class="flow-tabs" role="tablist" aria-label="${copy.stagesLabel}">${stages.map((stage, i) => `<button role="tab" id="stage-${stage.id}" aria-controls="stage-detail" aria-selected="${state.stage === i}" tabindex="${state.stage === i ? '0' : '-1'}" data-action="stage" data-value="${i}"><span class="flow-node">${String(i + 1).padStart(2, '0')}</span><strong>${stage.name}</strong><small>${stage.label}</small></button>`).join('')}</div>
       <div class="loop-line"><span></span>${icon('loop')} ${copy.loop}<span></span></div>

@@ -66,7 +66,7 @@ function guide() {
   renderPanel();
 }
 
-function moduleHeading(_kicker, title, description) { return `<div class="module-heading"><h2>${title}</h2><p>${description}</p></div>`; }
+function moduleHeading(_kicker, title, description, guidance = '') { return `<div class="module-heading"><h2>${title}</h2><p>${description}</p>${guidance ? `<p>${guidance}</p>` : ''}</div>`; }
 // Completion controls are intentionally absent from the simplified layout.
 const completion = () => '';
 function processPanel() {

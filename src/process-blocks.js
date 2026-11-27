@@ -1,7 +1,8 @@
 // Polish content is separate from rendering. Stable IDs can be reused by a future English locale.
 export const processCopy = {
-  title: 'Jak płynie praca z AI?',
-  intro: 'Wybierz etap, a potem klocek. Zobacz, co się dzieje, kto uczestniczy i co pozwala przejść dalej.',
+  title: 'Jak zmienia się tworzenie oprogramowania z AI?',
+  intro: 'SDLC to cykl tworzenia i utrzymywania oprogramowania — od rozpoznania potrzeby, przez projektowanie i budowę, po wdrożenie i dalszy rozwój. W podejściu AI-native agenci wspierają pracę w całym cyklu, a ludzie nadają kierunek i odpowiadają za kluczowe decyzje.',
+  guidance: 'Zobacz, jak możesz wspierać ten proces jako Product Owner lub Scrum Master. Wybierz etap, a potem klocek, żeby poznać działania, odpowiedzialności i rezultaty.',
   stagesLabel: 'Etapy AI-Native SDLC', blocksLabel: 'Części procesu',
   hint: 'Kliknij klocek, aby poznać szczegóły.',
   who: 'Kto uczestniczy?', ai: 'Co robi AI?', human: 'Co wnosi człowiek?',
