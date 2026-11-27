@@ -13,6 +13,19 @@ export const processCopy = {
   previous: 'Poprzedni etap', next: 'Następny etap', stage: 'Etap', of: 'z',
 };
 
+// Resources appear only where their purpose has already been introduced.
+export const processResources = {
+  intent: [{ type: 'artifact', id: 'intent', label: 'Zobacz przykład intent.md' }],
+  increments: [{ type: 'backlog', label: 'Zobacz, jak połączyć przyrosty z backlogiem' }],
+  specification: [{ type: 'artifact', id: 'spec', label: 'Poznaj spec.md' }],
+  'implementation-plan': [{ type: 'artifact', id: 'plan', label: 'Poznaj plan.md' }],
+  implementation: [
+    { type: 'artifact', id: 'claude', label: 'Poznaj CLAUDE.md' },
+    { type: 'artifact', id: 'skill', label: 'Poznaj SKILL.md' },
+  ],
+  verify: [{ type: 'artifact', id: 'evidence', label: 'Zobacz przykład dowodów z testów' }],
+};
+
 export const processBlocks = {
   plan: [
     { id: 'context', title: 'Zbierz kontekst', description: 'Zacznij od informacji o problemie, nie od polecenia napisania kodu.', who: 'PO i interesariusze ze wsparciem AI.', ai: 'Porządkuje dostarczone rozmowy, uwagi i materiały. Wskazuje braki oraz sprzeczności.', human: 'Wybiera wiarygodne źródła i wyjaśnia sytuację odbiorców. Dba o poufność danych.', output: 'Zebrane źródła i pytania do wyjaśnienia.', readiness: 'Wiemy, skąd pochodzą informacje i czego jeszcze nie wiemy.', example: 'Autor przekazuje uwagi do przewodnika i swój model procesu. Nie traktujemy ich jako wyników badań czytelników.' },

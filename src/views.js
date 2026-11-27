@@ -1,5 +1,5 @@
 import { planView } from './plan-view.js';
-import { processBlocks, processCopy as copy } from './process-blocks.js';
+import { processBlocks, processResources, processCopy as copy } from './process-blocks.js';
 
 // Page composition is separate from the learning state and interactions.
 export function aboutView({ header, footer, dialogs }) {
@@ -25,10 +25,10 @@ export function guideView({ header, footer, dialogs, icon, state, modules }) {
       </section>
       <section class="laboratory" id="laboratory" aria-label="Laboratorium AI-Native SDLC">
         <div class="module-tabs" role="tablist" aria-label="Moduły">${modules.filter(m => m.id !== 'artifacts' && m.id !== 'backlog').map((m, i) => `<button id="tab-${m.id}" role="tab" aria-label="0${i + 1} ${m.short}" aria-selected="${state.module === m.id}" aria-controls="module-panel" tabindex="${state.module === m.id ? '0' : '-1'}" data-action="module" data-value="${m.id}"><span class="module-number">0${i + 1}</span><span>${m.short}<small>${m.time}</small></span>${icon('chevron')}</button>`).join('')}</div>
-        <details class="supplementary-materials"><summary>Materiały pomocnicze do pozostałych etapów</summary><div class="module-tabs" role="tablist" aria-label="Biblioteka pomocnicza">${modules.filter(m => m.id === 'artifacts' || m.id === 'backlog').map(m => `<button id="tab-${m.id}" role="tab" aria-selected="${state.module === m.id}" aria-controls="module-panel" tabindex="${state.module === m.id ? '0' : '-1'}" data-action="module" data-value="${m.id}">${m.short}</button>`).join('')}</div></details>
         <section id="module-panel" class="module-panel" role="tabpanel" aria-labelledby="tab-${state.module}"></section>
         <div class="guide-bottom-note">${icon('info')}<p>Mapa współpracy, nie sześć osobnych kolejek. Testowanie towarzyszy budowaniu, etapy przenikają się, a wnioski wracają do planowania.</p></div>
       </section>
+      <details class="supplementary-materials resource-library"><summary>Biblioteka materiałów</summary><p>Wracasz do przewodnika? Tutaj znajdziesz dokumenty i przykłady. Jeśli zaczynasz, poznawaj je przez odnośniki przy klockach procesu.</p><div class="module-tabs" role="tablist" aria-label="Biblioteka pomocnicza">${modules.filter(m => m.id === 'artifacts' || m.id === 'backlog').map(m => `<button id="tab-${m.id}" role="tab" aria-selected="${state.module === m.id}" aria-controls="module-panel" tabindex="${state.module === m.id ? '0' : '-1'}" data-action="module" data-value="${m.id}">${m.short}</button>`).join('')}</div></details>
       <div class="guide-colophon"><p>Na podstawie <i>The AI-Native SDLC Playbook</i> Anthropic. Przykłady, ćwiczenia i szczegółowy podział ról są autorską adaptacją.</p><button class="text-button" data-action="sources">O źródłach i granicach opracowania ${icon('diagonal')}</button></div>
     </main>${footer()}${dialogs()}`;
 }
@@ -38,6 +38,7 @@ export function processView({ stages, state, icon, roleName, moduleHeading, comp
   const blocks = processBlocks[s.id];
   const selected = state.processBlock ?? 0;
   const block = blocks[selected];
+  const resources = processResources[block.id] || [];
   return `${moduleHeading('', copy.title, copy.intro)}
     <div class="process-map">
       <div class="flow-tabs" role="tablist" aria-label="${copy.stagesLabel}">${stages.map((stage, i) => `<button role="tab" id="stage-${stage.id}" aria-controls="stage-detail" aria-selected="${state.stage === i}" tabindex="${state.stage === i ? '0' : '-1'}" data-action="stage" data-value="${i}"><span class="flow-node">${String(i + 1).padStart(2, '0')}</span><strong>${stage.name}</strong><small>${stage.label}</small></button>`).join('')}</div>
@@ -54,7 +55,8 @@ export function processView({ stages, state, icon, roleName, moduleHeading, comp
         <h4>${block.title}</h4><div class="process-detail-body"><p class="process-block-description">${block.description}</p>
         <div class="process-block-who">${icon('person')}<div><strong>${copy.who}</strong><p>${block.who}</p></div></div>
         <dl class="process-block-facts"><div><dt>${icon('spark')} ${copy.ai}</dt><dd>${block.ai}</dd></div><div><dt>${icon('person')} ${copy.human}</dt><dd>${block.human}</dd></div><div><dt>${icon('file')} ${copy.output}</dt><dd>${block.output}</dd></div><div><dt>${icon('check')} ${copy.readiness}</dt><dd>${block.readiness}</dd></div></dl>
-        <div class="example-box"><div class="example-tag">${copy.example}</div><p>${block.example}</p></div></div>
+        <div class="example-box"><div class="example-tag">${copy.example}</div><p>${block.example}</p></div>
+        ${resources.length ? `<div class="context-resources" aria-label="Materiały do tego kroku">${resources.map(resource => `<button class="text-button" id="resource-${block.id}-${resource.id || resource.type}" data-action="open-resource" data-resource="${resource.type}" data-value="${resource.id || ''}">${resource.label} ${icon('diagonal')}</button>`).join('')}</div>` : ''}</div>
       </section>
       </div>
       ${state.stage === 0 ? `<section class="process-deeper" aria-label="Przykład pracy nad intencją">${planView(state.planRole)}</section>` : ''}

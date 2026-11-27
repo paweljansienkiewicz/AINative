@@ -94,13 +94,35 @@ function practicePanel() {
   const chosen = answered ? state.answers[state.question] : state.selected;
   return `${moduleHeading('04 / PRZEĆWICZ DECYZJE', 'A co Ty zrobisz w tej sytuacji?', 'Pięć krótkich scenariuszy. Wybierz odpowiedź i poznaj uzasadnienie — bez oceniania, z przestrzenią na naukę.')}<div class="quiz-card"><div class="quiz-top"><span class="eyebrow">Scenariusz ${state.question + 1} z ${questions.length}</span><div class="quiz-dots">${questions.map((_, i) => `<i class="${i <= state.question ? 'filled' : ''}"></i>`).join('')}</div></div><h3>${q.question}</h3><div class="quiz-answers" role="group" aria-label="Wybierz odpowiedź">${q.answers.map((a, i) => `<button class="quiz-answer ${chosen === i ? 'chosen' : ''} ${answered && i === q.correct ? 'is-correct' : ''} ${answered && chosen === i && i !== q.correct ? 'is-incorrect' : ''}" data-action="answer" data-value="${i}" aria-pressed="${chosen === i}" ${answered ? 'disabled' : ''}><span>${String.fromCharCode(65 + i)}</span>${a}${answered && i === q.correct ? icon('check') : ''}</button>`).join('')}</div>${answered ? `<div class="quiz-feedback" role="status"><strong>${chosen === q.correct ? 'Właśnie tak.' : 'Przyjrzyjmy się temu.'}</strong><p>${q.explanation}</p></div>` : '<p class="quiz-hint">Wybierz jedną odpowiedź. Wyjaśnienie zobaczysz po sprawdzeniu.</p>'}<div class="quiz-actions">${answered ? `<button class="button primary" data-action="next-question">${state.question === questions.length - 1 ? 'Zobacz podsumowanie' : 'Następny scenariusz'} ${icon('arrow')}</button>` : `<button class="button primary" data-action="check-answer" ${state.selected == null ? 'disabled' : ''}>Sprawdź odpowiedź ${icon('arrow')}</button>`}</div></div><div class="principle-strip"><span>${icon('spark')}</span><p><strong>Najlepsze następne ćwiczenie?</strong> Wybierz jedną małą potrzebę z backlogu i wspólnie z zespołem przygotuj jej intencję.</p></div>`;
 }
+let materialOrigin = null;
+const isMaterial = id => ['artifacts', 'backlog'].includes(id);
+function materialReturn() {
+  if (!materialOrigin) return '';
+  const label = materialOrigin.module === 'process'
+    ? `${stages[materialOrigin.stage].name} · ${processBlocks[stages[materialOrigin.stage].id][materialOrigin.block].title}`
+    : 'Ćwiczenia';
+  return `<div class="material-return"><button class="text-button" data-action="return-from-material">${icon('arrow', 'reverse-arrow')} Wróć: ${label}</button></div>`;
+}
+function returnFromMaterial() {
+  if (!materialOrigin) return;
+  const origin = materialOrigin;
+  state.stage = origin.stage;
+  state.processBlock = origin.block;
+  switchModule(origin.module);
+  document.querySelector('.supplementary-materials').open = origin.libraryOpen;
+  document.getElementById(origin.focusId)?.focus({ preventScroll: true });
+  window.scrollTo({ top: origin.scrollY, behavior: 'instant' });
+}
 function renderPanel() {
   const panel = document.querySelector('#module-panel');
-  panel.innerHTML = ({ process: processPanel, artifacts: artifactsPanel, backlog: backlogPanel, practice: practicePanel })[state.module]();
+  panel.innerHTML = (isMaterial(state.module) ? materialReturn() : '') + ({ process: processPanel, artifacts: artifactsPanel, backlog: backlogPanel, practice: practicePanel })[state.module]();
   panel.setAttribute('aria-labelledby', `tab-${state.module}`);
 }
-function switchModule(id, scroll = false) {
+function switchModule(id, scroll = false, focusId = document.activeElement?.id) {
   if (!modules.some(m => m.id === id)) return;
+  if (isMaterial(id) && !isMaterial(state.module)) {
+    materialOrigin = { module: state.module, stage: state.stage, block: state.processBlock, scrollY: window.scrollY, focusId, libraryOpen: document.querySelector('.supplementary-materials').open };
+  } else if (!isMaterial(id)) materialOrigin = null;
   state.module = id;
   document.querySelector('.supplementary-materials').open = ['artifacts', 'backlog'].includes(id);
   document.querySelectorAll('[data-action="module"]').forEach(button => {
@@ -110,8 +132,15 @@ function switchModule(id, scroll = false) {
   });
   renderPanel();
   if (scroll) {
-    document.querySelector('.module-tabs').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-    document.querySelector(`#tab-${id}`).focus({ preventScroll: true });
+    if (isMaterial(id)) {
+      const heading = document.querySelector('#module-panel .module-heading h2');
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+      document.querySelector('#module-panel').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    } else {
+      document.querySelector('.module-tabs').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+      document.querySelector(`#tab-${id}`).focus({ preventScroll: true });
+    }
   }
 }
 function dialogs() {
@@ -138,7 +167,19 @@ app.addEventListener('click', event => {
   else if (action === 'view-artifact') {
     state.artifact = Number(value); state.annotation = 0; switchModule('artifacts', true);
   }
-  else if (action === 'module') switchModule(value, !button.closest('.module-tabs'));
+  else if (action === 'open-resource') {
+    if (button.dataset.resource === 'artifact') {
+      const index = artifacts.findIndex(artifact => artifact.id === value);
+      if (index < 0) return;
+      state.artifact = index; state.annotation = 0;
+      switchModule('artifacts', true, button.id);
+    } else if (button.dataset.resource === 'backlog') switchModule('backlog', true, button.id);
+  }
+  else if (action === 'return-from-material') returnFromMaterial();
+  else if (action === 'module') {
+    if (materialOrigin?.module === value) returnFromMaterial();
+    else switchModule(value, isMaterial(value) || !button.closest('.module-tabs'), button.id);
+  }
   else if (action === 'process-block') {
     const index = Number(value);
     if (!Number.isInteger(index) || index < 0 || index >= processBlocks[stages[state.stage].id].length) return;
