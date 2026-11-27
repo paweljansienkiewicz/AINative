@@ -21,7 +21,7 @@ Sześć etapów Plan / Design / Build / Test / Deploy / Maintain zawiera po trzy
 
 Treści i etykiety nowych klocków znajdują się w `src/process-blocks.js`, oddzielnie od renderowania. Stabilne identyfikatory ułatwiają przyszłe dodanie języka angielskiego, ale pełny system wielojęzyczny nie jest jeszcze wdrożony. Pozostałe widoki nadal zawierają polskie teksty. Rozbudowana opowieść Plan jest stale widoczna pod klockami, bez konieczności rozwijania. Nagłówek zawiera tylko AI-Native SDLC i O mnie; usunięto metrykę opracowania, przycisk startu, postęp modułów i przyciski oznaczania jako poznane. Informacja o podstawie opracowania pozostaje na dole.
 
-Testy: `tests/e2e/process-blocks.spec.js` — 18 klocków, klawiatura, reset po zmianie etapu, szerokości 375 / 768 / 1440 i automatyczne kontrole dostępności.
+Testy: `tests/e2e/process-blocks.spec.js` — 18 klocków, klawiatura, reset po zmianie etapu, szerokości 375 / 768 / 1440 i automatyczne kontrole dostępności. `tests/e2e/typography.spec.js` sprawdza teksty co najmniej 16 px, wyrównanie opisów i nagłówków w sąsiednich kolumnach (CSS subgrid), role oraz brak poziomego przewijania przy 375 / 768 / 900 / 1440 px, także po zawinięciu długiego nagłówka.
 
 ## Przykład przewodni — budowa tej strony
 
@@ -93,4 +93,4 @@ npm run build
 npm run preview
 ```
 
-Katalog `dist/` jest gotowy do publikacji na hostingu statycznym. Strona nie została jeszcze opublikowana w internecie. W tej wersji SEO podstron jest ograniczone przez nawigację po stronie klienta; przed szerszą publikacją warto rozważyć osobne, prerenderowane adresy podstron, docelową domenę, metadane udostępniania i mapę witryny.
+Katalog `dist/` jest gotowy do publikacji na hostingu statycznym. Strona jest dostępna pod https://paweljansienkiewicz.github.io/AINative/. Workflow `.github/workflows/deploy.yml` publikuje zmiany z `main` przez GitHub Pages; `VITE_BASE_PATH=/AINative/` ustawia ścieżkę zasobów. Lokalny podgląd nadal działa pod `/`. W tej wersji SEO podstron jest ograniczone przez nawigację po stronie klienta; przed szerszą publikacją warto rozważyć osobne, prerenderowane adresy podstron, docelową domenę, metadane udostępniania i mapę witryny.
