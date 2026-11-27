@@ -55,11 +55,11 @@ export function processView({ stages, state, icon, roleName, moduleHeading, comp
         <h4>${block.title}</h4><div class="process-detail-body"><p class="process-block-description">${block.description}</p>
         <div class="process-block-who">${icon('person')}<div><strong>${copy.who}</strong><p>${block.who}</p></div></div>
         <dl class="process-block-facts"><div><dt>${icon('spark')} ${copy.ai}</dt><dd>${block.ai}</dd></div><div><dt>${icon('person')} ${copy.human}</dt><dd>${block.human}</dd></div><div><dt>${icon('file')} ${copy.output}</dt><dd>${block.output}</dd></div><div><dt>${icon('check')} ${copy.readiness}</dt><dd>${block.readiness}</dd></div></dl>
-        ${s.id !== 'plan' ? `<div class="example-box"><div class="example-tag">${copy.example}</div><p>${block.example}</p></div>` : ''}
+        <div class="example-box"><div class="example-tag">${copy.example}</div><p>${block.example}</p></div>
         ${resources.length ? `<div class="context-resources" aria-label="Materiały do tego kroku">${resources.map(resource => `<button class="text-button" id="resource-${block.id}-${resource.id || resource.type}" data-action="open-resource" data-resource="${resource.type}" data-value="${resource.id || ''}">${resource.label} ${icon('diagonal')}</button>`).join('')}</div>` : ''}</div>
       </section>
       </div>
-      ${state.stage === 0 ? `<section class="process-deeper" aria-label="Przykład pracy nad intencją">${planView(state.planRole, block.id)}</section>` : ''}
+      ${state.stage === 0 ? `<section class="process-deeper" aria-label="Przykład pracy nad intencją">${planView(state.planRole)}</section>` : ''}
       <div class="stage-navigation"><small>${copy.note}</small><div><button class="icon-button" data-action="stage" data-value="${state.stage - 1}" aria-label="${copy.previous}" ${state.stage === 0 ? 'disabled' : ''}>${icon('arrow', 'reverse-arrow')}</button><span>${s.name}</span><button class="icon-button" data-action="stage" data-value="${state.stage + 1}" aria-label="${copy.next}" ${state.stage === stages.length - 1 ? 'disabled' : ''}>${icon('arrow')}</button></div></div>
     </article>
     `;

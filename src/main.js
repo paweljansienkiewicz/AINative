@@ -191,7 +191,7 @@ app.addEventListener('click', event => {
     if (!['po', 'sm', 'dev', 'stakeholder'].includes(value)) return;
     state.planRole = value;
     document.querySelectorAll('[data-action="plan-role"]').forEach(person => person.setAttribute('aria-pressed', person.dataset.value === value));
-    document.querySelector('#plan-role-description').innerHTML = planRoleDescription(value, processBlocks.plan[state.processBlock].id);
+    document.querySelector('#plan-role-description').innerHTML = planRoleDescription(value);
   }
   else if (action === 'role') {
     state.role = value === 'sm' ? 'sm' : 'po'; persist();
