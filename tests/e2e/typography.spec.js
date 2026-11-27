@@ -16,6 +16,16 @@ for (const width of [375, 768, 900, 1440]) {
   test(`readable text and aligned neighboring sections at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/#/ai-native');
+    const hero = await page.locator('.guide-hero').evaluate(el => {
+      const heading = el.querySelector('.editorial-headline').getBoundingClientRect();
+      const lead = el.querySelector('.hero-intro');
+      const rect = lead.getBoundingClientRect();
+      return { headingLeft: heading.left, leadLeft: rect.left, gap: rect.top - heading.bottom, font: parseFloat(getComputedStyle(lead).fontSize) };
+    });
+    expect(Math.abs(hero.headingLeft - hero.leadLeft)).toBeLessThan(1);
+    expect(hero.gap).toBeGreaterThanOrEqual(16);
+    expect(hero.gap).toBeLessThanOrEqual(24);
+    expect(hero.font).toBeGreaterThanOrEqual(16);
     for (let stage = 0; stage < 6; stage++) {
       await page.locator('[data-action="stage"][role="tab"]').nth(stage).click();
       for (let block = 0; block < 3; block++) {

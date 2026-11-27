@@ -29,14 +29,13 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .top-nav a { padding: 12px 0; }
 .top-nav a[aria-current] { text-decoration-thickness: 2px; }
 .home-main, .guide-main { max-width: 1320px; padding: 0 52px; }
-.guide-hero { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 22px 48px; padding: 34px 0 38px; }
-.guide-hero-copy { display: contents; }
-.guide-hero h1 { grid-column: 1 / -1; font: 12px/1.6 var(--mono); letter-spacing: 1px; margin: 0; }
+/* One reading axis: the lead belongs to the headline, not a competing side column. */
+.guide-hero { display: block; padding: 30px 0 32px; }
+.guide-hero-copy { display: block; }
+.guide-hero h1 { font: 12px/1.6 var(--mono); letter-spacing: 1px; margin: 0 0 20px; }
 .guide-hero-copy > .editorial-headline { min-width: 0; font-size: clamp(44px, 5.3vw, 72px); font-weight: 500; line-height: 1.08; letter-spacing: -.055em; white-space: normal; text-wrap: initial; }
 .editorial-headline > span { color: #7c856e; }
-.hero-intro { min-width: 0; font-size: 16px; line-height: 1.65; color: var(--ink); margin: 0; max-width: 42ch; }
-.hero-intro p { line-height: 1.65; }
-.hero-intro p + p { color: var(--muted); margin-top: 14px; font-size: 15px; }
+.hero-intro { font-size: clamp(16px, 1.4vw, 18px); line-height: 1.6; color: var(--muted); margin: 22px 0 0; max-width: 68ch; text-wrap: pretty; }
 .laboratory { margin: 0; padding: 0; border-radius: 0; background: transparent; }
 .module-tabs { display: flex; flex-wrap: wrap; gap: 28px; border-bottom: 1px solid var(--line); padding: 0; }
 .module-tabs > button { padding: 14px 0; border: 0; border-radius: 0; color: var(--muted); gap: 12px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
@@ -182,7 +181,6 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 @media (max-width: 1100px) {
   .header-inner, .site-footer { padding-left: 32px; padding-right: 32px; }
   .home-main, .guide-main { padding: 0 32px; }
-  .guide-hero { grid-template-columns: minmax(0, 1fr) 230px; gap: 30px; }
   .guide-hero-copy > .editorial-headline { font-size: clamp(40px, 5.3vw, 58px); letter-spacing: -.055em; }
   .process-workspace { grid-template-columns: 235px minmax(0, 1fr); column-gap: 32px; }
   .process-block { padding: 19px 8px; gap: 8px; }
@@ -193,10 +191,8 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 @media (max-width: 800px) {
   .header-inner, .site-footer { padding-left: 24px; padding-right: 24px; }
   .home-main, .guide-main { padding: 0 24px; }
-  .guide-hero { grid-template-columns: 1fr; gap: 24px; padding: 30px 0; }
+  .guide-hero { padding: 28px 0; }
   .guide-hero-copy > .editorial-headline { font-size: clamp(42px, 7.8vw, 62px); letter-spacing: -2.6px; }
-  .hero-intro { max-width: 65ch; font-size: 16px; margin: 0; }
-  .hero-intro p + p { margin-top: 7px; }
   .process-workspace { grid-template-columns: 1fr; grid-template-rows: none; gap: 28px; }
   .process-rail, .process-block-detail { grid-row: auto; grid-template-rows: auto auto auto; gap: 10px; }
   .process-rail-body, .process-detail-body { padding-top: 5px; }
@@ -216,10 +212,9 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   .brand { font-size: 16px; max-width: 135px; letter-spacing: -.5px; }
   .top-nav { font-size: 12px; gap: 15px; }
   .home-main, .guide-main { padding: 0 20px; }
-  .guide-hero h1 { margin: 0; font-size: 12px; letter-spacing: .5px; white-space: normal; }
+  .guide-hero h1 { margin: 0 0 18px; font-size: 12px; letter-spacing: .5px; white-space: normal; }
   .guide-hero-copy > .editorial-headline { font-size: clamp(32px, 8.6vw, 50px); letter-spacing: -1.8px; line-height: 1.06; }
-  .hero-intro { font-size: 16px; }
-  .hero-intro p + p { font-size: 15px; }
+  .hero-intro { margin-top: 18px; font-size: 16px; }
   .module-tabs > button { padding: 13px 0; }
   .module-heading h2 { font-size: 23px; }
   .module-heading > p { font-size: 16px; }

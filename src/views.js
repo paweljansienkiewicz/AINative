@@ -21,7 +21,7 @@ export function guideView({ header, footer, dialogs, icon, state, modules }) {
           <h1 id="guide-title" translate="no">AI-Native SDLC</h1>
           <p class="editorial-headline">Najpierw potrzeba.<br><span>Potem rozwiązanie.</span></p>
         </div>
-        <div class="hero-intro"><p>Od „AI pisze kod” do świadomego tworzenia produktów.</p><p>Prześledź drogę tej strony od potrzeby i rozmowy z agentem do dokumentów, kodu i oceny efektu.</p></div>
+        <p class="hero-intro">Od „AI pisze kod” do świadomego tworzenia produktów. Zobacz na przykładzie tej strony, jak potrzeba staje się dokumentami, kodem i sprawdzalnym efektem.</p>
       </section>
       <section class="laboratory" id="laboratory" aria-label="Laboratorium AI-Native SDLC">
         <div class="module-tabs" role="tablist" aria-label="Moduły">${modules.filter(m => m.id !== 'artifacts' && m.id !== 'backlog').map((m, i) => `<button id="tab-${m.id}" role="tab" aria-label="0${i + 1} ${m.short}" aria-selected="${state.module === m.id}" aria-controls="module-panel" tabindex="${state.module === m.id ? '0' : '-1'}" data-action="module" data-value="${m.id}"><span class="module-number">0${i + 1}</span><span>${m.short}<small>${m.time}</small></span>${icon('chevron')}</button>`).join('')}</div>
