@@ -20,6 +20,14 @@ for (const width of [375, 768, 900, 1440]) {
       await page.locator('[data-action="stage"][role="tab"]').nth(stage).click();
       for (let block = 0; block < 3; block++) {
         await page.locator('[data-action="process-block"]').nth(block).click();
+        if (width > 800) {
+          const positions = await page.locator('.process-workspace').evaluate(el => {
+            const top = selector => el.querySelector(selector).getBoundingClientRect().top;
+            return { question: top('.stage-title h3'), title: top('.process-block-detail h4'), rail: top('.process-rail-body'), detail: top('.process-detail-body') };
+          });
+          expect(Math.abs(positions.question - positions.title)).toBeLessThan(1);
+          expect(Math.abs(positions.rail - positions.detail)).toBeLessThan(1);
+        }
         if (width > 600) {
           await expectAlignedPairs(page.locator('.process-block-facts > div'), ['dt', 'dd'], 2);
         }
@@ -46,4 +54,13 @@ test('long labels share a heading track rather than shifting neighboring body te
     el.textContent = 'Dłuższy nagłówek, który musi zająć kilka wierszy i nadal zachować wyrównanie opisu';
   });
   await expectAlignedPairs(page.locator('.process-block-facts > div'), ['dt', 'dd'], 2);
+  await page.locator('.stage-title h3').evaluate(el => {
+    el.textContent = 'Dłuższe pytanie etapu, które zajmuje kilka wierszy w lewej kolumnie';
+  });
+  const positions = await page.locator('.process-workspace').evaluate(el => {
+    const top = selector => el.querySelector(selector).getBoundingClientRect().top;
+    return [top('.stage-title h3'), top('.process-block-detail h4'), top('.process-rail-body'), top('.process-detail-body')];
+  });
+  expect(Math.abs(positions[0] - positions[1])).toBeLessThan(1);
+  expect(Math.abs(positions[2] - positions[3])).toBeLessThan(1);
 });

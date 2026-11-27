@@ -65,8 +65,13 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .stage-top { margin: 0 0 24px; }
 .stage-title .eyebrow, .stage-counter { font: 12px/1.7 var(--mono); letter-spacing: .3px; color: var(--muted); }
 .stage-title h3 { font-size: 28px; letter-spacing: -1px; margin-top: 8px; line-height: 1.2; }
-.process-workspace { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 52px; align-items: start; }
-.process-rail { min-width: 0; }
+/* Both columns share metadata, heading and body rows: no hand-tuned top offsets. */
+.process-workspace { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 10px 52px; align-items: start; }
+.process-rail, .process-block-detail { display: grid; grid-row: span 3; grid-template-rows: subgrid; min-width: 0; }
+.process-workspace .stage-top, .process-workspace .stage-title { display: contents; }
+.process-workspace .stage-title .eyebrow, .process-workspace .stage-counter { margin: 0; align-self: start; font: 12px/1.7 var(--mono); letter-spacing: .3px; }
+.process-workspace .stage-title h3, .process-workspace .process-block-detail h4 { margin: 0; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; letter-spacing: -.9px; }
+.process-rail-body, .process-detail-body { min-width: 0; padding-top: 10px; }
 .process-block-hint { font-size: 13px; line-height: 1.65; color: var(--muted); margin: 0 0 15px; }
 .process-blocks { display: flex; flex-direction: column; gap: 0; margin: 0; border-top: 1px solid var(--line); }
 .process-block { display: grid; grid-template-columns: 25px minmax(0, 1fr) 16px; gap: 12px; align-items: center; padding: 21px 10px; width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
@@ -179,7 +184,7 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   .home-main, .guide-main { padding: 0 32px; }
   .guide-hero { grid-template-columns: minmax(0, 1fr) 230px; gap: 30px; }
   .guide-hero-copy > .editorial-headline { font-size: clamp(40px, 5.3vw, 58px); letter-spacing: -.055em; }
-  .process-workspace { grid-template-columns: 235px minmax(0, 1fr); gap: 32px; }
+  .process-workspace { grid-template-columns: 235px minmax(0, 1fr); column-gap: 32px; }
   .process-block { padding: 19px 8px; gap: 8px; }
   .process-block strong { font-size: 15px; }
   .process-block-detail h4 { font-size: 29px; }
@@ -192,7 +197,10 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   .guide-hero-copy > .editorial-headline { font-size: clamp(42px, 7.8vw, 62px); letter-spacing: -2.6px; }
   .hero-intro { max-width: 65ch; font-size: 16px; margin: 0; }
   .hero-intro p + p { margin-top: 7px; }
-  .process-workspace { grid-template-columns: 1fr; gap: 28px; }
+  .process-workspace { grid-template-columns: 1fr; grid-template-rows: none; gap: 28px; }
+  .process-rail, .process-block-detail { grid-row: auto; grid-template-rows: auto auto auto; gap: 10px; }
+  .process-rail-body, .process-detail-body { padding-top: 5px; }
+  .process-workspace .stage-counter { text-align: left; }
   .process-blocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
   .process-block { grid-template-columns: 1fr; align-content: start; height: 100%; padding: 15px 10px; }
   .process-block > .icon { display: none; }
@@ -248,6 +256,7 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 @media print {
   :root { background: white; }
   .process-workspace { display: block; }
+  .process-block-detail { display: block; }
   .process-rail { display: none; }
   .guide-hero-copy > .editorial-headline { font-size: 40px; }
 }

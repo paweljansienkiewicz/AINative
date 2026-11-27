@@ -44,15 +44,17 @@ export function processView({ stages, state, icon, roleName, moduleHeading, comp
       <div class="loop-line"><span></span>${icon('loop')} ${copy.loop}<span></span></div>
     </div>
     <article class="stage-detail" id="stage-detail" role="tabpanel" aria-labelledby="stage-${s.id}">
-      <div class="stage-top"><div class="stage-title"><span class="eyebrow">${s.name} / ${s.label}</span><h3>${s.question}</h3></div><span class="stage-counter">${copy.stage} ${state.stage + 1} ${copy.of} 6</span></div>
       <div class="process-workspace">
-      <div class="process-rail"><p class="process-block-hint" id="block-hint">${copy.hint}</p>
-      <div class="process-blocks" role="tablist" aria-orientation="vertical" aria-describedby="block-hint" aria-label="${copy.blocksLabel}">${blocks.map((b, i) => `<button class="process-block" id="block-${s.id}-${b.id}" role="tab" aria-selected="${selected === i}" aria-controls="process-block-detail" tabindex="${selected === i ? '0' : '-1'}" data-action="process-block" data-value="${i}"><span class="process-block-number">${String(i + 1).padStart(2, '0')}</span><strong>${b.title}</strong>${icon('diagonal')}</button>`).join('')}</div><p class="process-rail-note">${copy.loop}</p></div>
+      <div class="process-rail">
+      <div class="stage-top"><div class="stage-title"><span class="eyebrow">${s.name} / ${s.label}</span><h3>${s.question}</h3></div></div>
+      <div class="process-rail-body"><p class="process-block-hint" id="block-hint">${copy.hint}</p>
+      <div class="process-blocks" role="tablist" aria-orientation="vertical" aria-describedby="block-hint" aria-label="${copy.blocksLabel}">${blocks.map((b, i) => `<button class="process-block" id="block-${s.id}-${b.id}" role="tab" aria-selected="${selected === i}" aria-controls="process-block-detail" tabindex="${selected === i ? '0' : '-1'}" data-action="process-block" data-value="${i}"><span class="process-block-number">${String(i + 1).padStart(2, '0')}</span><strong>${b.title}</strong>${icon('diagonal')}</button>`).join('')}</div><p class="process-rail-note">${copy.loop}</p></div></div>
       <section class="process-block-detail" id="process-block-detail" role="tabpanel" aria-labelledby="block-${s.id}-${block.id}" tabindex="0">
-        <h4>${block.title}</h4><p class="process-block-description">${block.description}</p>
+        <span class="stage-counter">${copy.stage} ${state.stage + 1} ${copy.of} 6</span>
+        <h4>${block.title}</h4><div class="process-detail-body"><p class="process-block-description">${block.description}</p>
         <div class="process-block-who">${icon('person')}<div><strong>${copy.who}</strong><p>${block.who}</p></div></div>
         <dl class="process-block-facts"><div><dt>${icon('spark')} ${copy.ai}</dt><dd>${block.ai}</dd></div><div><dt>${icon('person')} ${copy.human}</dt><dd>${block.human}</dd></div><div><dt>${icon('file')} ${copy.output}</dt><dd>${block.output}</dd></div><div><dt>${icon('check')} ${copy.readiness}</dt><dd>${block.readiness}</dd></div></dl>
-        <div class="example-box"><div class="example-tag">${copy.example}</div><p>${block.example}</p></div>
+        <div class="example-box"><div class="example-tag">${copy.example}</div><p>${block.example}</p></div></div>
       </section>
       </div>
       ${state.stage === 0 ? `<section class="process-deeper" aria-label="Przykład pracy nad intencją">${planView(state.planRole)}</section>` : ''}
