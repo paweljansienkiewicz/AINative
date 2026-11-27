@@ -5,7 +5,9 @@ import { selectModule } from './navigation.js';
 
 test('the whole guide uses the website case study and downloads the shared intent', async ({ page }) => {
   await page.goto('/#/ai-native');
-  await expect(page.locator('.case-study-intro')).toContainText('Strona, którą właśnie czytasz');
+  await expect(page.locator('.case-study-intro')).toContainText('Prześledźmy możliwy proces powstawania tej strony');
+  await expect(page.locator('#process-block-detail .example-box')).toHaveCount(0);
+  await expect(page.locator('.case-study-intro')).not.toContainText('Nasz produkt');
   await expect(page.locator('.plan-paper pre').last()).toHaveText(websiteIntent);
   const pendingDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Pobierz intent.md tej strony' }).click();

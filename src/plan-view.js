@@ -16,7 +16,7 @@ export function planRoleDescription(selected = 'po') {
 export function planView(selected = 'po') {
   const member = team.find(person => person.id === selected) || team[0];
   return `<div class="plan-story">
-    <aside class="case-study-intro"><span>Nasz produkt</span><strong>Strona, którą właśnie czytasz.</strong><p>Nie uczymy się na fikcyjnym systemie. Przechodzimy przez budowę tego przewodnika: od uwagi „początkujący tego nie zrozumie” do strony, która pomaga zrozumieć AI-Native SDLC.</p><small>To edukacyjna rekonstrukcja sposobu pracy. Szkice i proponowane badania nie są zatwierdzoną dokumentacją ani wynikami badań.</small></aside>
+    <aside class="case-study-intro"><strong>Jak mogła powstać ta strona?</strong><p>Prześledźmy możliwy proces powstawania tej strony, żeby zrozumieć, jak wykorzystać AI-native SDLC w praktyce — od rozpoznania potrzeby i rozmowy z agentem po zapis intencji.</p><small>To edukacyjna rekonstrukcja sposobu pracy. Szkice i proponowane badania nie są zatwierdzoną dokumentacją ani wynikami badań.</small></aside>
     <section class="plan-markdown" aria-labelledby="markdown-title">
       <div><span class="eyebrow">Zanim zaczniemy · podstawy</span><h4 id="markdown-title">Markdown to zwykły tekst. Nie kod.</h4><p>To prosty sposób zapisywania dokumentów: <code>#</code> oznacza nagłówek, <code>-</code> tworzy listę, a <code>**tekst**</code> wyróżnia słowa. Plik z końcówką <code>.md</code> otworzysz nawet w Notatniku.</p><p>Ludzie mogą go czytać i poprawiać, agent może z niego korzystać, a zespół śledzić kolejne wersje. <strong>Nie musisz programować, żeby opisać potrzebę.</strong></p></div>
       <div class="plan-paper"><span>Fragment dokumentu naszej strony</span><pre># Przewodnik AI-Native SDLC

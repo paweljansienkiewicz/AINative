@@ -15,7 +15,7 @@ test('all six stages expose three blocks with complete details', async ({ page }
       await expect(tabs.nth(i)).toBeFocused();
       await expect(tabs.nth(i)).toHaveAttribute('aria-selected', 'true');
       await expect(page.locator('#process-block-detail h4')).toHaveText(block.title);
-      for (const key of ['who', 'ai', 'human', 'output', 'readiness', 'example']) {
+      for (const key of ['who', 'ai', 'human', 'output', 'readiness', ...(stageIndex === 0 && block.id === 'context' ? [] : ['example'])]) {
         await expect(page.locator('#process-block-detail')).toContainText(block[key]);
       }
     }
